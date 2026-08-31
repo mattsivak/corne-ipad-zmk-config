@@ -1,0 +1,8 @@
+# Build matrix for Matthew's wireless Corne iPad ZMK config.
+---
+include:
+  - board: nice_nano_v2
+    shield: corne_left
+    snippet: studio-rpc-usb-uart
+  - board: nice_nano_v2
+    shield: corne_right

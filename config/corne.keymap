@@ -1,0 +1,291 @@
+/*
+ * Matthew's wireless Corne iPad layout.
+ *
+ * Design goals:
+ * - Keep the base layer close to Matthew's ZSA Voyager muscle memory.
+ * - Make iPadOS Globe navigation first-class.
+ * - Preserve tmux-over-SSH ergonomics from the laptop setup: prefix C-f,
+ *   session switcher, tx attach, worktree picker, harpoon, Claude popup.
+ * - Keep Bluetooth management explicit for iPad/Mac/phone profile switching.
+ */
+
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/keys.h>
+
+/ {
+    behaviors {
+        HOME_MODS_RIGHT: HOME_MODS_RIGHT {
+            compatible = "zmk,behavior-hold-tap";
+            label = "HOME_MODS_RIGHT";
+            bindings = <&kp>, <&kp>;
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            flavor = "balanced";
+        };
+
+        HOME_ROW_LEFT: HOME_ROW_LEFT {
+            compatible = "zmk,behavior-hold-tap";
+            label = "HOME_ROW_LEFT";
+            bindings = <&kp>, <&kp>;
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            flavor = "balanced";
+        };
+
+        THUMB_MOD: THUMB_MOD {
+            compatible = "zmk,behavior-hold-tap";
+            label = "THUMB_MOD";
+            bindings = <&mo>, <&kp>;
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            flavor = "tap-preferred";
+            hold-while-undecided;
+            quick-tap-ms = <200>;
+        };
+    };
+
+    macros {
+        // iPadOS Globe shortcuts. ZMK's GLOBE keycode is AC Next Keyboard Layout Select.
+        ipad_home: ipad_home {
+            compatible = "zmk,behavior-macro";
+            label = "IPAD_HOME";
+            #binding-cells = <0>;
+            wait-ms = <35>;
+            tap-ms = <35>;
+            bindings = <&macro_press &kp GLOBE>, <&macro_tap &kp H>, <&macro_release &kp GLOBE>;
+        };
+
+        ipad_app_switcher: ipad_app_switcher {
+            compatible = "zmk,behavior-macro";
+            label = "IPAD_APP_SWITCHER";
+            #binding-cells = <0>;
+            wait-ms = <35>;
+            tap-ms = <35>;
+            bindings = <&macro_press &kp GLOBE>, <&macro_tap &kp UP>, <&macro_release &kp GLOBE>;
+        };
+
+        ipad_prev_app: ipad_prev_app {
+            compatible = "zmk,behavior-macro";
+            label = "IPAD_PREV_APP";
+            #binding-cells = <0>;
+            wait-ms = <35>;
+            tap-ms = <35>;
+            bindings = <&macro_press &kp GLOBE>, <&macro_tap &kp LEFT>, <&macro_release &kp GLOBE>;
+        };
+
+        ipad_next_app: ipad_next_app {
+            compatible = "zmk,behavior-macro";
+            label = "IPAD_NEXT_APP";
+            #binding-cells = <0>;
+            wait-ms = <35>;
+            tap-ms = <35>;
+            bindings = <&macro_press &kp GLOBE>, <&macro_tap &kp RIGHT>, <&macro_release &kp GLOBE>;
+        };
+
+        ipad_quick_note: ipad_quick_note {
+            compatible = "zmk,behavior-macro";
+            label = "IPAD_QUICK_NOTE";
+            #binding-cells = <0>;
+            wait-ms = <35>;
+            tap-ms = <35>;
+            bindings = <&macro_press &kp GLOBE>, <&macro_tap &kp Q>, <&macro_release &kp GLOBE>;
+        };
+
+        ipad_control_center: ipad_control_center {
+            compatible = "zmk,behavior-macro";
+            label = "IPAD_CONTROL_CENTER";
+            #binding-cells = <0>;
+            wait-ms = <35>;
+            tap-ms = <35>;
+            bindings = <&macro_press &kp GLOBE>, <&macro_tap &kp C>, <&macro_release &kp GLOBE>;
+        };
+
+        ipad_notification_center: ipad_notification_center {
+            compatible = "zmk,behavior-macro";
+            label = "IPAD_NOTIFICATION_CENTER";
+            #binding-cells = <0>;
+            wait-ms = <35>;
+            tap-ms = <35>;
+            bindings = <&macro_press &kp GLOBE>, <&macro_tap &kp N>, <&macro_release &kp GLOBE>;
+        };
+
+        ipad_app_library: ipad_app_library {
+            compatible = "zmk,behavior-macro";
+            label = "IPAD_APP_LIBRARY";
+            #binding-cells = <0>;
+            wait-ms = <35>;
+            tap-ms = <35>;
+            bindings = <&macro_press &kp LSHFT &kp GLOBE>, <&macro_tap &kp A>, <&macro_release &kp GLOBE &kp LSHFT>;
+        };
+
+        ipad_siri: ipad_siri {
+            compatible = "zmk,behavior-macro";
+            label = "IPAD_SIRI";
+            #binding-cells = <0>;
+            wait-ms = <35>;
+            tap-ms = <35>;
+            bindings = <&macro_press &kp GLOBE>, <&macro_tap &kp S>, <&macro_release &kp GLOBE>;
+        };
+
+        ipad_slide_over: ipad_slide_over {
+            compatible = "zmk,behavior-macro";
+            label = "IPAD_SLIDE_OVER";
+            #binding-cells = <0>;
+            wait-ms = <35>;
+            tap-ms = <35>;
+            bindings = <&macro_press &kp GLOBE>, <&macro_tap &kp BACKSLASH>, <&macro_release &kp GLOBE>;
+        };
+
+        ipad_tile_left: ipad_tile_left {
+            compatible = "zmk,behavior-macro";
+            label = "IPAD_TILE_LEFT";
+            #binding-cells = <0>;
+            wait-ms = <35>;
+            tap-ms = <35>;
+            bindings = <&macro_press &kp LCTRL &kp GLOBE>, <&macro_tap &kp LEFT>, <&macro_release &kp GLOBE &kp LCTRL>;
+        };
+
+        ipad_tile_right: ipad_tile_right {
+            compatible = "zmk,behavior-macro";
+            label = "IPAD_TILE_RIGHT";
+            #binding-cells = <0>;
+            wait-ms = <35>;
+            tap-ms = <35>;
+            bindings = <&macro_press &kp LCTRL &kp GLOBE>, <&macro_tap &kp RIGHT>, <&macro_release &kp GLOBE &kp LCTRL>;
+        };
+
+        // tmux helpers matching laptop config: prefix C-f plus common bindings.
+        tmux_prefix: tmux_prefix {
+            compatible = "zmk,behavior-macro";
+            label = "TMUX_PREFIX";
+            #binding-cells = <0>;
+            wait-ms = <40>;
+            tap-ms = <40>;
+            bindings = <&macro_press &kp LCTRL>, <&macro_tap &kp F>, <&macro_release &kp LCTRL>;
+        };
+
+        tmux_sessions: tmux_sessions {
+            compatible = "zmk,behavior-macro";
+            label = "TMUX_SESSIONS";
+            #binding-cells = <0>;
+            wait-ms = <45>;
+            tap-ms = <45>;
+            bindings = <&macro_press &kp LCTRL>, <&macro_tap &kp F>, <&macro_release &kp LCTRL>, <&macro_tap &kp S>;
+        };
+
+        tmux_tx: tmux_tx {
+            compatible = "zmk,behavior-macro";
+            label = "TMUX_TX";
+            #binding-cells = <0>;
+            wait-ms = <45>;
+            tap-ms = <45>;
+            bindings = <&macro_press &kp LCTRL>, <&macro_tap &kp F>, <&macro_release &kp LCTRL>, <&macro_tap &kp W>;
+        };
+
+        tmux_worktree: tmux_worktree {
+            compatible = "zmk,behavior-macro";
+            label = "TMUX_WORKTREE";
+            #binding-cells = <0>;
+            wait-ms = <45>;
+            tap-ms = <45>;
+            bindings = <&macro_press &kp LCTRL>, <&macro_tap &kp F>, <&macro_release &kp LCTRL>, <&macro_tap &kp E>;
+        };
+
+        tmux_harpoon: tmux_harpoon {
+            compatible = "zmk,behavior-macro";
+            label = "TMUX_HARPOON";
+            #binding-cells = <0>;
+            wait-ms = <45>;
+            tap-ms = <45>;
+            bindings = <&macro_press &kp LCTRL>, <&macro_tap &kp F>, <&macro_release &kp LCTRL>, <&macro_tap &kp U>;
+        };
+
+        tmux_claude: tmux_claude {
+            compatible = "zmk,behavior-macro";
+            label = "TMUX_CLAUDE";
+            #binding-cells = <0>;
+            wait-ms = <45>;
+            tap-ms = <45>;
+            bindings = <&macro_press &kp LCTRL>, <&macro_tap &kp F>, <&macro_release &kp LCTRL>, <&macro_tap &kp Q>;
+        };
+    };
+
+    combos {
+        compatible = "zmk,combos";
+
+        ESC_COMBO_RIGHT {
+            bindings = <&kp ESCAPE>;
+            key-positions = <19 20>;
+        };
+
+        ESC_COMBO_LEFT {
+            bindings = <&kp ESCAPE>;
+            key-positions = <15 16>;
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            display-name = "Base";
+            bindings = <
+&kp ESCAPE             &kp Q                        &kp W                   &kp E                      &kp R                  &kp T                 &kp Y                   &kp U                    &kp I                         &kp O                     &kp P                              &kp BACKSLASH
+&kp LA(LS(LCTRL))      &HOME_ROW_LEFT LEFT_SHIFT A  &HOME_ROW_LEFT LCTRL S  &HOME_ROW_LEFT LEFT_ALT D  &HOME_ROW_LEFT LCMD F  &kp G                 &kp H                   &HOME_MODS_RIGHT RCMD J  &HOME_MODS_RIGHT RIGHT_ALT K  &HOME_MODS_RIGHT RCTRL L  &HOME_MODS_RIGHT RIGHT_SHIFT SEMI  &kp SQT
+&kp LA(LC(LG(LSHFT)))  &kp Z                        &kp X                   &kp C                      &kp V                  &kp B                 &kp N                   &kp M                    &kp COMMA                     &kp DOT                   &kp FSLH                           &kp LC(F)
+                                                                            &mo 4                      &kp TAB                &THUMB_MOD 2 SPACE    &THUMB_MOD 1 BACKSPACE  &THUMB_MOD 3 ENTER       &mo 5
+            >;
+        };
+
+        NUMBERS {
+            display-name = "Num";
+            bindings = <
+&kp EQUAL  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5    &kp N6    &kp N7    &kp N8  &kp N9     &kp N0  &kp MINUS
+&trans     &trans  &trans  &trans  &trans  &trans    &kp LEFT  &kp DOWN  &kp UP  &kp RIGHT  &trans  &trans
+&trans     &trans  &trans  &trans  &trans  &trans    &trans    &trans    &trans  &trans     &trans  &trans
+                           &trans  &trans  &trans    &trans    &trans    &trans
+            >;
+        };
+
+        SYMBOLS {
+            display-name = "Sym";
+            bindings = <
+&kp F1         &kp F2            &kp F3    &kp F4    &kp F5          &kp F6           &kp F7  &kp F8  &kp F9  &kp F10  &kp F11  &kp F12
+&kp GRAVE      &trans            &trans    &trans    &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp N4  &kp N5  &kp N6  &kp PLUS  &kp ASTRK  &kp BACKSPACE
+&kp LESS_THAN  &kp GREATER_THAN  &kp LBKT  &kp RBKT  &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp N1  &kp N2  &kp N3  &kp DOT   &kp EQUAL  &kp ENTER
+                                           &trans    &trans                &trans                 &trans  &trans  &trans
+            >;
+        };
+
+        NAV_MEDIA {
+            display-name = "Nav";
+            bindings = <
+&trans  &trans          &trans      &trans      &trans      &trans    &trans          &kp C_VOLUME_DOWN  &kp C_VOLUME_UP  &kp K_MUTE       &trans  &trans
+&trans  &kp C_PREVIOUS  &kp C_NEXT  &kp C_PLAY  &kp C_STOP  &trans    &kp LEFT        &kp DOWN           &kp UP           &kp RIGHT       &trans  &trans
+&trans  &trans          &trans      &trans      &trans      &trans    &kp LG(LEFT)    &kp LA(LEFT)       &kp LA(RIGHT)    &kp LG(RIGHT)   &trans  &trans
+                                    &trans      &trans      &trans    &trans          &trans             &trans
+            >;
+        };
+
+        BT {
+            display-name = "BT";
+            bindings = <
+&trans          &trans        &trans        &trans        &trans        &trans    &trans        &trans        &trans        &trans        &trans       &trans
+&bt BT_CLR_ALL  &bt BT_CLR    &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &trans    &bt BT_SEL 3  &bt BT_SEL 4  &bt BT_NXT    &bt BT_PRV    &trans       &trans
+&trans          &trans        &trans        &trans        &trans        &trans    &bt BT_DISC 0 &bt BT_DISC 1 &bt BT_DISC 2 &bt BT_DISC 3 &bt BT_DISC 4 &trans
+                                          &trans        &trans        &trans    &trans        &trans        &trans
+            >;
+        };
+
+        IPAD {
+            display-name = "iPad";
+            bindings = <
+&kp GLOBE  &ipad_quick_note      &kp LG(SPACE)  &ipad_app_library       &ipad_siri      &ipad_control_center    &tmux_prefix   &tmux_sessions  &tmux_tx     &tmux_worktree  &tmux_harpoon  &tmux_claude
+&trans     &kp LG(A)             &kp LG(S)      &kp LG(D)               &kp LG(F)       &kp LC(F)               &ipad_prev_app &ipad_home      &ipad_app_switcher &ipad_next_app &ipad_slide_over &trans
+&trans     &kp LG(Z)             &kp LG(X)      &kp LG(C)               &kp LG(V)       &kp LG(A)               &ipad_tile_left &kp LA(LEFT)   &kp LA(RIGHT) &ipad_tile_right &kp LG(F)      &trans
+                                                     &trans                &trans          &trans                  &trans         &trans         &trans
+            >;
+        };
+    };
+};
