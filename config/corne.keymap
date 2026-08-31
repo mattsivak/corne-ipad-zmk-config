@@ -279,12 +279,16 @@
         };
 
         IPAD {
+            // Voyager-compatible overlay: hold the iPad thumb key, then press
+            // the same letter you already associate with the action.
+            // Q=Quick Note, H=Home, A=App Library, S=Siri, N=Notifications,
+            // F=tmux prefix (C-f), Z/X/C/V=standard editing.
             display-name = "iPad";
             bindings = <
-&kp GLOBE  &ipad_quick_note      &kp LG(SPACE)  &ipad_app_library       &ipad_siri      &ipad_control_center    &tmux_prefix   &tmux_sessions  &tmux_tx     &tmux_worktree  &tmux_harpoon  &tmux_claude
-&trans     &kp LG(A)             &kp LG(S)      &kp LG(D)               &kp LG(F)       &kp LC(F)               &ipad_prev_app &ipad_home      &ipad_app_switcher &ipad_next_app &ipad_slide_over &trans
-&trans     &kp LG(Z)             &kp LG(X)      &kp LG(C)               &kp LG(V)       &kp LG(A)               &ipad_tile_left &kp LA(LEFT)   &kp LA(RIGHT) &ipad_tile_right &kp LG(F)      &trans
-                                                     &trans                &trans          &trans                  &trans         &trans         &trans
+&kp GLOBE  &ipad_quick_note      &trans       &trans       &trans        &trans        &trans        &trans          &trans              &trans          &trans          &ipad_slide_over
+&trans     &ipad_app_library     &ipad_siri   &trans       &tmux_prefix  &trans        &ipad_home    &ipad_prev_app  &ipad_app_switcher  &ipad_next_app  &trans          &trans
+&trans     &kp LG(Z)             &kp LG(X)    &kp LG(C)    &kp LG(V)     &kp LG(A)     &ipad_notification_center &kp LA(LEFT) &kp LA(RIGHT)  &ipad_tile_left &ipad_tile_right &ipad_control_center
+                                                     &trans       &trans       &trans        &trans        &trans          &trans
             >;
         };
     };
