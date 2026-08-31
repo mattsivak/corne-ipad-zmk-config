@@ -232,7 +232,7 @@
             display-name = "Base";
             bindings = <
 &kp ESCAPE             &kp Q                        &kp W                   &kp E                      &kp R                  &kp T                 &kp Y                   &kp U                    &kp I                         &kp O                     &kp P                              &kp BACKSLASH
-&kp LA(LS(LCTRL))      &HOME_ROW_LEFT LEFT_SHIFT A  &HOME_ROW_LEFT LCTRL S  &HOME_ROW_LEFT LEFT_ALT D  &HOME_ROW_LEFT LCMD F  &kp G                 &kp H                   &HOME_MODS_RIGHT RCMD J  &HOME_MODS_RIGHT RIGHT_ALT K  &HOME_MODS_RIGHT RCTRL L  &HOME_MODS_RIGHT RIGHT_SHIFT SEMI  &kp SQT
+&kp LA(LS(LCTRL))      &HOME_ROW_LEFT LEFT_SHIFT A  &HOME_ROW_LEFT LCTRL S  &HOME_ROW_LEFT LEFT_ALT D  &HOME_ROW_LEFT LCMD F  &kp G                 &kp H                   &HOME_MODS_RIGHT RCMD J  &HOME_MODS_RIGHT RIGHT_ALT K  &HOME_MODS_RIGHT RCTRL L  &HOME_MODS_RIGHT RIGHT_SHIFT LBKT  &kp RBKT
 &kp LA(LC(LG(LSHFT)))  &kp Z                        &kp X                   &kp C                      &kp V                  &kp B                 &kp N                   &kp M                    &kp COMMA                     &kp DOT                   &kp FSLH                           &kp LC(F)
                                                                             &mo 4                      &kp TAB                &THUMB_MOD 2 SPACE    &THUMB_MOD 1 BACKSPACE  &THUMB_MOD 3 ENTER       &mo 5
             >;
@@ -249,16 +249,14 @@
         };
 
         SYMBOLS {
-            // Clean Voyager-style number pad on the right:
-            // 7 8 9 - /
-            // 4 5 6 + *
-            // 1 2 3 . =
+            // Function-key layer. Keep the highlighted right-hand block clean:
+            // only F7-F12 live here; numbers/operators stay on the Num layer.
             display-name = "Sym";
             bindings = <
-&kp ESCAPE     &kp F1            &kp F2    &kp F3    &kp F4                &kp F5                 &kp N7  &kp N8  &kp N9  &kp MINUS  &kp FSLH   &kp F12
-&kp GRAVE      &trans            &trans    &trans    &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp N4  &kp N5  &kp N6  &kp PLUS   &kp ASTRK  &kp BACKSPACE
-&kp LESS_THAN  &kp GREATER_THAN  &kp LBKT  &kp RBKT  &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp N1  &kp N2  &kp N3  &kp DOT    &kp EQUAL  &kp ENTER
-                                           &trans    &trans                &trans                 &trans  &trans   &trans
+&kp F1         &kp F2            &kp F3    &kp F4    &kp F5                &kp F6                 &kp F7  &kp F8  &kp F9  &kp F10  &kp F11  &kp F12
+&kp GRAVE      &trans            &trans    &trans    &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &trans  &trans  &trans  &trans   &trans   &trans
+&kp LESS_THAN  &kp GREATER_THAN  &trans    &trans    &kp LEFT_BRACE        &kp RIGHT_BRACE        &trans  &trans  &trans  &trans   &trans   &trans
+                                           &trans    &trans                &trans                 &trans  &trans  &trans
             >;
         };
 
