@@ -24,7 +24,7 @@ Matthew's iPad-focused wireless Corne layout, based on the existing `mattsivak/c
 |---:|---|---|
 | 0 | Base | Voyager-like Corne typing layer |
 | 1 | Num | numbers and basic arrows |
-| 2 | Sym | symbols, brackets, function keys, keypad-ish numbers |
+| 2 | Sym | brackets/function helpers on the left, Voyager-style numpad/operators on the right |
 | 3 | Nav | arrows, media, word/line navigation |
 | 4 | BT | Bluetooth profile select/clear/disconnect |
 | 5 | iPad | iPadOS Globe shortcuts and tmux helpers |

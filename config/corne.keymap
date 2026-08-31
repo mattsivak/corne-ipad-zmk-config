@@ -249,12 +249,16 @@
         };
 
         SYMBOLS {
+            // Clean Voyager-style number pad on the right:
+            // 7 8 9 - /
+            // 4 5 6 + *
+            // 1 2 3 . =
             display-name = "Sym";
             bindings = <
-&kp F1         &kp F2            &kp F3    &kp F4    &kp F5          &kp F6           &kp F7  &kp F8  &kp F9  &kp F10  &kp F11  &kp F12
-&kp GRAVE      &trans            &trans    &trans    &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp N4  &kp N5  &kp N6  &kp PLUS  &kp ASTRK  &kp BACKSPACE
-&kp LESS_THAN  &kp GREATER_THAN  &kp LBKT  &kp RBKT  &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp N1  &kp N2  &kp N3  &kp DOT   &kp EQUAL  &kp ENTER
-                                           &trans    &trans                &trans                 &trans  &trans  &trans
+&kp ESCAPE     &kp F1            &kp F2    &kp F3    &kp F4                &kp F5                 &kp N7  &kp N8  &kp N9  &kp MINUS  &kp FSLH   &kp F12
+&kp GRAVE      &trans            &trans    &trans    &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp N4  &kp N5  &kp N6  &kp PLUS   &kp ASTRK  &kp BACKSPACE
+&kp LESS_THAN  &kp GREATER_THAN  &kp LBKT  &kp RBKT  &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp N1  &kp N2  &kp N3  &kp DOT    &kp EQUAL  &kp ENTER
+                                           &trans    &trans                &trans                 &trans  &trans   &trans
             >;
         };
 
