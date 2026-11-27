@@ -43,6 +43,23 @@
             hold-while-undecided;
             quick-tap-ms = <200>;
         };
+
+        // Volume keys on the Nav layer; hold Shift (A home-row mod) to get brightness instead.
+        vol_dn_bri: vol_dn_bri {
+            compatible = "zmk,behavior-mod-morph";
+            label = "VOL_DN_BRI";
+            #binding-cells = <0>;
+            bindings = <&kp C_VOLUME_DOWN>, <&kp C_BRIGHTNESS_DEC>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+
+        vol_up_bri: vol_up_bri {
+            compatible = "zmk,behavior-mod-morph";
+            label = "VOL_UP_BRI";
+            #binding-cells = <0>;
+            bindings = <&kp C_VOLUME_UP>, <&kp C_BRIGHTNESS_INC>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
     };
 
     macros {
@@ -263,8 +280,8 @@
         NAV_MEDIA {
             display-name = "Nav";
             bindings = <
-&trans  &trans          &trans      &trans      &trans      &trans    &trans          &kp C_VOLUME_DOWN  &kp C_VOLUME_UP  &kp K_MUTE       &trans  &trans
-&trans  &kp C_PREVIOUS  &kp C_NEXT  &kp C_PLAY  &kp C_STOP  &trans    &kp LEFT        &kp DOWN           &kp UP           &kp RIGHT       &trans  &trans
+&trans  &trans          &trans      &trans      &trans      &trans    &trans          &vol_dn_bri        &vol_up_bri      &kp K_MUTE       &trans  &trans
+&trans  &kp C_PREVIOUS  &kp C_NEXT  &kp C_STOP  &kp C_PLAY  &trans    &kp LEFT        &kp DOWN           &kp UP           &kp RIGHT       &trans  &trans
 &trans  &trans          &trans      &trans      &trans      &trans    &kp LG(LEFT)    &kp LA(LEFT)       &kp LA(RIGHT)    &kp LG(RIGHT)   &trans  &trans
                                     &trans      &trans      &trans    &trans          &trans             &trans
             >;
